@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Хошимин — гид</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&amp;family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: one reading column (680px) — cover, sticky filter bar, about+history, route, place cards by category. Same system as the Dalat guide, with a warm Saigon terracotta accent. */
+:root{
+ --paper:#F4F1EC; --paper2:#E9E3DA; --card:#FFFFFF; --ink:#221E1B; --ink2:#5A524B; --ink3:#8F877F; --line:#E0D9CF;
+ --acc:#A34A2A; --acc-bg:#F4E1D8; --ok:#2E6B3A; --ok-bg:#E1F0DF; --no:#7A6420; --no-bg:#F5EDD3; --star:#B0263A; --star-bg:#F7DDE1;
+ --c-sight:#2E6B57; --c-coffee:#8A5A2B; --c-sweet:#B4506B; --c-food:#B4532F; --c-bar:#5E4C8E; --c-shop:#3F6A8A; --c-shoe:#56687A; --c-scent:#9A4E78; --c-stay:#4F6B4A;
+ --f-disp:'Literata',Georgia,'Times New Roman',serif; --f-body:'Commissioner','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+ --paper:#171412; --paper2:#211D1A; --card:#221E1B; --ink:#EEE8E2; --ink2:#B9AFA6; --ink3:#857B72; --line:#352F2A;
+ --acc:#E99A78; --acc-bg:#3A251C; --ok:#9FD3A6; --ok-bg:#1E3522; --no:#E3C979; --no-bg:#382F14; --star:#F08C9C; --star-bg:#3A1E24;
+ --c-sight:#5FAF93; --c-coffee:#C99257; --c-sweet:#E59AAF; --c-food:#E0815C; --c-bar:#A08CD8; --c-shop:#7FB0D6; --c-shoe:#93A6B9; --c-scent:#D896BC; --c-stay:#9CC292; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--acc)} a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:680px;margin:0 auto;padding-block:8px 40px}
+.cover{max-width:680px;margin:16px auto 0;border-radius:16px;overflow:hidden;color:#fff;padding:28px 22px 22px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(180deg,rgba(15,12,10,.05) 0%,rgba(15,12,10,.35) 40%,rgba(15,12,10,.85) 100%),url(img/p001.jpg) center 40%/cover,#2A3F52;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cover .cr{margin:10px 0 0;font-size:11px;opacity:.75}
+.cover .k{margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.cover h1{font:600 clamp(44px,11vw,72px)/1 var(--f-disp);margin:0 0 8px}
+.cover .lead{margin:0;max-width:46ch;font-size:15px;opacity:.95}
+.cover .ig{align-self:flex-start;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#221E1B;font-weight:600;font-size:14px;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stats b{display:block;font:600 28px/1 var(--f-disp);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--ink2)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin:16px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.bar .in{max-width:680px;margin:0 auto;display:grid;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.jump{display:flex;gap:14px;font-size:13px;align-items:center;flex-wrap:wrap}
+.jump a{text-decoration:none;font-weight:500}
+#cnt{margin-left:auto;color:var(--ink3);font-variant-numeric:tabular-nums}
+.k2{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.sec{margin-top:36px}
+.sec h2,.gh{font:600 clamp(26px,6vw,32px)/1.15 var(--f-disp);margin:4px 0 8px}
+.gh{margin-top:40px;display:flex;align-items:baseline;gap:10px}
+.gh small{font:500 14px var(--f-body);color:var(--ink3)}
+.sub{color:var(--ink2);font-size:15px;margin:0 0 14px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.facts b{display:block;font:600 20px/1.2 var(--f-disp);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--ink2)}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.tl b{color:var(--acc);font-variant-numeric:tabular-nums}
+.route{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+.route h3{font:600 20px/1.25 var(--f-disp);margin:0 0 2px}
+.rsub{font-size:14px;color:var(--ink2);margin:0 0 8px}
+.route ol{list-style:none;margin:0;padding:0}
+.route li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.route li b{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:16px 20px 18px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--paper2);color:var(--ink2)}
+.tag.cat{color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,transparent);font-weight:600}
+.tag.ok{background:var(--ok-bg);color:var(--ok)} .tag.no{background:var(--no-bg);color:var(--no)} .tag.star{background:var(--star-bg);color:var(--star);font-weight:600}
+.nm{font:600 21px/1.2 var(--f-disp);margin:0 0 2px}
+.map{font-size:14px;text-decoration:none;font-weight:500}
+.hook{font:400 17px/1.45 var(--f-disp);margin:10px 0 6px}
+.desc{margin:0;max-width:65ch;font-size:15px;color:var(--ink2)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.meta div{min-width:0} .meta dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)} .meta dd{margin:0;font-size:14px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:6px 18px}
+.mini .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px dashed var(--line)}
+.mini .r:first-child{border-top:0}
+.mini .r b{font-weight:600} .mini .r p{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}
+.mini .r a{font-size:13px;text-decoration:none;font-weight:500;white-space:nowrap}
+.grp[hidden]{display:none}
+.cta{margin-top:36px;background:var(--acc-bg);border-radius:16px;padding:20px}
+.cta h2{font:600 24px/1.2 var(--f-disp);margin:0 0 6px;color:var(--acc)}
+.cta p{margin:0 0 6px}
+
+.toc{margin-top:20px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left;font:600 15px/1.25 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tc,var(--acc));border-radius:12px;padding:10px 12px;cursor:pointer}
+.tile small{font:500 12px var(--f-body);color:var(--ink3)}
+.tile:hover{border-color:var(--tc,var(--acc))}
+.tgl{margin:10px 0 0;font:500 13px var(--f-body);background:none;border:0;color:var(--acc);cursor:pointer;padding:4px 0}
+.fold>.fh{cursor:pointer;display:flex;align-items:baseline;gap:10px;user-select:none}
+.fold>.fh::after{content:'↓';margin-left:auto;font:600 18px var(--f-body);color:var(--acc)}
+.fold.open>.fh::after{content:'↑'}
+.fold:not(.open)>*:not(.fh):not(.k2){display:none}
+.fold>.fh{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.fold.open>.fh{background:transparent;border-color:transparent;padding:0;margin-top:4px}
+.grp.fold>.fh{margin-top:10px}
+.grp.fold.open>.fh{margin-top:28px}
+.foot{margin-top:24px;font-size:13px;color:var(--ink3)}
+@media (max-width:420px){.card{padding:14px 16px 16px}}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -4px 12px;padding:0 4px}
+.cr{margin:-8px 0 10px;font-size:11px;color:var(--ink3)}
+.mini .r .th{grid-column:1/-1;width:100%;max-height:200px;object-fit:cover;border-radius:12px}
+.mini .r .cr{grid-column:1/-1;margin:0}
+.gal img{height:220px;width:auto;border-radius:12px;flex:none;scroll-snap-align:start;object-fit:cover}
+</style><meta content="Хошимин — гид" property="og:title"/><meta content="Гид по Хошимину (Сайгону) от Алёны: кофе, еда, бары, шопинг и что посмотреть." property="og:description"/><meta content="website" property="og:type"/><meta content="https://alenaviner86-bit.github.io/saigon/" property="og:url"/><meta content="Гид по Хошимину (Сайгону) от Алёны: кофе, еда, бары, шопинг и что посмотреть." name="description"/></head>
+<body>
+<header class="cover">
+<p class="k">Вьетнам · гид · обновляется каждую неделю</p>
+<h1>Хошимин</h1>
+<p class="lead">Сайгон, в котором я ем, пью кофе и хожу по магазинам: рестораны со звездой и уличный фо, руфтопы, спешелти-кофе, вьетнамские бренды одежды и парфюма.</p>
+<a class="ig" href="https://www.instagram.com/llllusya/" rel="noopener" target="_blank">Instagram · @llllusya</a>
+<p class="cr">Фото: Tran Van Ngoc, Wikimedia Commons, CC0</p>
+</header>
+<main class="wrap">
+<div class="stats">
+<div><b id="sN">0</b><span>мест в гиде</span></div>
+<div><b>3</b><span>ресторана со звездой Michelin</span></div>
+<div><b>11</b><span>разделов</span></div>
+</div>
+<section aria-label="Что есть в гиде" class="toc" id="toc">
+<p class="k2">Что есть в гиде</p>
+<div class="tiles" id="tiles"></div>
+<button class="tgl" id="tglAll" type="button">Развернуть всё</button>
+</section>
+<nav aria-label="Фильтр" class="bar"><div class="in">
+<div class="chips" id="chips"></div>
+<div class="jump"><a href="#about">О городе</a><a href="#route">Маршрут</a><a href="#places">Места</a><span id="cnt"></span></div>
+</div></nav>
+<section class="sec" id="about">
+<p class="k2">Коротко о городе</p>
+<h2>Сайгон за минуту</h2>
+<p class="sub">Два имени, и оба живые: в документах Хошимин, в разговоре до сих пор Сайгон.</p>
+<div class="facts">
+<div><b>1698</b><span>год основания: округ Зядинь</span></div>
+<div><b>14 млн+</b><span>жителей после слияния 2025 года</span></div>
+<div><b>461 м</b><span>Landmark 81, самое высокое здание Вьетнама</span></div>
+<div><b>22.12.2024</b><span>открылась первая линия метро</span></div>
+</div>
+<ol class="tl">
+<li><b>1623</b><span>Кхмерский король разрешил вьетнамцам открыть таможню в порту Прейнокор, «городе в лесу».</span></li>
+<li><b>1859</b><span>Город берут французы и делают столицей колонии Кохинхина.</span></li>
+<li><b>1880</b><span>Достроен собор Нотр-Дам. В марте 2026 года после девяти лет реставрации на башни вернули золотые кресты.</span></li>
+<li><b>1891</b><span>Открыт Центральный почтамт. Его приписывают Эйфелю, но архитектор — Фулу. Внутри висят расписные карты 1892 года.</span></li>
+<li><b>1975</b><span>30 апреля, 10:45: танки входят в ворота Дворца независимости, война заканчивается.</span></li>
+<li><b>1976</b><span>2 июля город переименован в Хошимин.</span></li>
+</ol>
+</section>
+<section class="sec" id="route">
+<p class="k2">Маршрут</p>
+<h2>Исторический центр за полдня</h2>
+<div class="route">
+<h3>Пешком по первому району</h3>
+<p class="rsub">Всё в 10–15 минутах ходьбы друг от друга. Лучше с утра, пока не жарко.</p>
+<ol>
+<li><b>08:30</b><span>Завтрак: фо или яичный кофе в Little HaNoi Egg Coffee.</span></li>
+<li><b>09:30</b><span>Собор Нотр-Дам и Центральный почтамт напротив, ищите карты 1892 года на стенах.</span></li>
+<li><b>10:30</b><span>Дворец независимости.</span></li>
+<li><b>12:00</b><span>Обед в Truffle &amp; Co. или Hoa Túc в тихом дворике.</span></li>
+<li><b>14:00</b><span>Музей военных реликвий (War Remnants Museum).</span></li>
+<li><b>17:30</b><span>Закат на руфтопе: Social Club или Banana Mama.</span></li>
+</ol>
+</div>
+<div class="route">
+<h3>Ночной Сайгон</h3>
+<p class="rsub">Город красивее всего после заката.</p>
+<ol>
+<li><b>18:00</b><span>Водный автобус от причала Bạch Đằng на закате.</span></li>
+<li><b>19:30</b><span>Прогулка по Нгуен Хюэ: фонтаны, подсвеченная мэрия, The Cafe Apartment.</span></li>
+<li><b>20:30</b><span>Вид сверху: Saigon Skydeck или руфтоп HALO / HỢP Skybar.</span></li>
+<li><b>22:00</b><span>Неон Буйвиен или бары Тхаодьена: CLAY, Le Café des Stagiaires.</span></li>
+</ol>
+</div>
+<div class="route">
+<h3>Вечер на крышах Nguyễn Thị Minh Khai</h3>
+<p class="rsub">Закат, ужин и дискотека — всё на одной крыше. Мой любимый сценарий, если вечером хочется крутой вид и вкусно поесть.</p>
+<ol>
+<li><b>17:30</b><span>Коктейль на закате у инфинити-бассейна в Social Club (24-й этаж Hôtel des Arts).</span></li>
+<li><b>19:30</b><span>Ужин: The Albion на 23-м этаже или Shri на крыше соседней Centec Tower. Для ужина-шоу — DẠ Dining.</span></li>
+<li><b>22:00</b><span>Подняться по крыше выше и закончить на дискотеке в HỢP Skybar: вьетнамская дэнс-музыка и ночной Сайгон.</span></li>
+</ol>
+</div>
+</section>
+<section id="places"></section>
+<section class="cta">
+<h2>Понравился гид?</h2>
+<p>Подписывайтесь на <a href="https://www.instagram.com/llllusya/" rel="noopener" target="_blank">@llllusya</a>: там я рассказываю про места из гида по одному, с видео.</p>
+<p>Ещё есть гиды по Далату и Муйне. Напишите в директ «ДАЛАТ» или «МУЙНЕ».</p>
+</section>
+<p class="foot">Цены и часы работы меняются: перед походом проверяйте в Google Картах. Метка «Не были» значит, что место в моём списке «хочу», но сама я его ещё не проверила.</p>
+</main>
+<script>
+const CATS={
+ top:['Главное для туриста','var(--acc)'], trip:['Поездки за город','var(--c-sight)'],
+ coffee:['Кофе','var(--c-coffee)'], sweet:['Десерты и шоколад','var(--c-sweet)'], food:['Рестораны','var(--c-food)'],
+ bar:['Бары и руфтопы','var(--c-bar)'], shop:['Одежда','var(--c-shop)'], shoe:['Обувь и очки','var(--c-shoe)'],
+ scent:['Парфюм','var(--c-scent)'], sight:['Смотреть и отдыхать','var(--c-sight)'], stay:['Где жить','var(--c-stay)']
+};
+// full: true = big card; false = compact row. t: 'star' | 'no' | ''
+const P=[
+ // Главное для туриста
+ ['top',1,'Notre-Dame Cathedral Basilica of Saigon','','Собор, который только что сняли с лесов','Построен в 1863–1880 годах из французских материалов. С 2017 года шла реставрация, в марте 2026-го на башни вернули золотые кресты. Работы планируют закончить в 2027 году, поэтому внутрь могут не пускать.',[['Район','Q1, центр']]],
+ ['top',1,'Saigon Central Post Office','','Не Эйфель, а Фулу','Работающий почтамт 1886–1891 годов. Поднимите голову: на стенах расписные карты 1892 года. Отсюда до сих пор можно отправить открытку.',[['Рядом','Напротив собора']]],
+ ['top',1,'Independence Palace','','Здесь 30 апреля 1975 года закончилась война','Дворец архитектора Нго Вьет Тху, открыт в 1966 году. Внутри залы 60-х, бункер и командный центр, в саду танк.',[['Время','1–1,5 часа']]],
+ ['top',1,'War Remnants Museum','','Самый посещаемый музей города','Музей военных реликвий: история войны глазами Вьетнама. Тяжёлый, но важный.',[['Время','1,5–2 часа']]],
+ ['top',1,'Nguyen Hue Walking Street','','Главная прогулка вечером','Пешеходный бульвар от мэрии к реке. Вечером фонтаны, музыка и толпа до полуночи. Рядом The Cafe Apartment, 42 Nguyễn Huệ: целый дом из кафе.',[['Когда','После 19:00']]],
+ ['top',1,'Saigon Opera House','','Французская опера 1900 года','Здание в стиле Belle Époque на Đồng Khởi. Рядом отель «Континенталь», где Грэм Грин писал «Тихого американца».',[['Рядом','Tables 157, Continental']]],
+ ['top',1,'Ben Thanh Market','','Символ Сайгона','Самый известный рынок: еда, фрукты, сувениры. Торгуйтесь. Отсюда начинается первая линия метро.',[['Совет','Цены у входа самые высокие']]],
+ ['top',1,'Binh Tay Market','','Чолон: старый китайский город','Большой оптовый рынок Чолона. Рядом храм Тхьен Хау с гигантскими спиралями благовоний под потолком.',[['Район','Q5–Q6']]],
+ ['top',1,'Thien Hau Temple Ho Chi Minh City','','Храм благовоний','Китайский храм богини мореплавателей в Чолоне. Под потолком висят спирали благовоний, которые горят неделями.',[['Район','Q5']]],
+ ['top',1,'Jade Emperor Pagoda','','Самая атмосферная пагода','Даосский храм начала XX века в Đa Kao: резное дерево, черепахи в пруду, дым благовоний.',[['Район','Đa Kao, Q1']]],
+ ['top',1,'Tan Dinh Church','','Розовая церковь','Ярко-розовый собор 1876 года на Hai Bà Trưng. Лучший свет для фото утром.',[['Район','Q3']]],
+ ['top',1,'Saigon Skydeck Bitexco','','Вид с 49-го этажа','Смотровая площадка в башне-бутоне лотоса, 178 м над землёй, вид прямо на реку и центр. Красиво вечером.',[['Часы','обычно 9:30–21:30'],['Цена','~240 тыс. ₫']]],
+ ['top',1,'Landmark 81 SkyView','','Самая высокая точка Вьетнама','Смотровая на 79–81 этажах самого высокого здания страны, 461 м. Мой лайфхак: не платите за смотровую, а поднимитесь в Blank Sky Lounge на 75–76 этаже — днём кофе, вечером ужин с тем же видом. Дешевле и интереснее. Внизу парк Vinhomes Central Park для вечерней прогулки.',[['Район','Бинь Тхань']]],
+ ['top',1,'Blank Sky Lounge Landmark 81','','Вид с Landmark 81 по цене чашки кофе','Ресторан-бар на 75–76 этажах Landmark 81. Любят и местные, и туристы. Вместо билета на смотровую — кофе днём или ужин вечером.',[['Где','75–76 этаж Landmark 81']]],
+ ['top',1,'Bach Dang Wharf Saigon Waterbus','','Речной трамвай за 15 тысяч','Городской водный автобус от причала Bạch Đằng: час по реке за копейки, особенно красиво на закате. Есть остановка в Тхаодьене.',[['Цена','15 тыс. ₫ в одну сторону']]],
+ ['top',1,'Bui Vien Walking Street','','Ночная неоновая улица','Улица баров и уличной еды для бэкпекеров: громко, неоново, весело. Сходить один раз ради атмосферы.',[['Когда','После 21:00']]],
+ ['top',0,'Nguyen Van Binh Book Street','','','Книжная улица за почтамтом: книжные лавки и кофе в тени.',[]],
+ ['top',0,'Ho Chi Minh City Museum','','','Музей города во дворце Gia Long 1890 года. Популярное место для свадебных фото.',[]],
+ ['top',0,'Ho Chi Minh City Hall','','','Мэрия 1908 года, смотрится снаружи, вечером с подсветкой.',[]],
+ // Поездки за город
+ ['trip',1,'Cu Chi Tunnels','','Подземный город партизан','Сеть тоннелей в 60–70 км от центра, можно пролезть по участку. Полдня с трансфером.',[['Время','полдня']]],
+ ['trip',1,'Mekong Delta My Tho Ben Tre','','Дельта Меконга за один день','Лодки по каналам, кокосовые конфеты, фруктовые сады. Самые близкие точки: Митхо и Бенче.',[['Время','целый день']]],
+ ['trip',0,'Can Gio Mangrove Forest','','','Мангровый лес Канзё и обезьяны, около 2 часов от центра.',[]],
+ // Кофе
+ ['coffee',1,'Little HaNoi Egg Coffee','','Ханойский яичный кофе в Сайгоне','Ламповые залы в «ханойском» стиле и знаменитый яичный кофе, очень красиво подают. Три точки в первом районе: Ký Con, Yersin и ещё одна.',[['Цена','100–200 тыс. ₫']]],
+ ['coffee',1,'XLIII Specialty Coffee','','Флагман вьетнамского спешелти','«Взрослое» имя обжарки 43 Factory, одной из самых авторитетных во Вьетнаме. Очень светлые обжарки, пуровер, зёрна из Эфиопии, Кении, Колумбии. В Тхаодьене красивый дом.',[['Район','Тхаодьен']]],
+ ['coffee',1,'Mew Roastery SG - Specialty Coffee','','Лёгкие обжарки из Далата','Сайгонская точка далатской обжарки Mew Roastery. Маленькая, но технически полноценная, с упором на вьетнамское зерно.',[['Цена','до 100 тыс. ₫']]],
+ ['coffee',1,'iO Coffee','','Обжарка и кофейная школа','Своя обжарка и сертифицированная школа SCA, формат «от фермы до чашки», мастер-классы для бариста.',[['Адрес','396 Trường Sa, Phú Nhuận'],['Часы','6:00–21:00']]],
+ ['coffee',1,'OasisCafe - Koi Fish Cafe 1','','Кафе, где у ног плавают карпы кои','Огромный пруд кои и «затопленный» зал: сидите за столиком, а вокруг плавают рыбы. Водопады, много зелени.',[['Цена','100–200 тыс. ₫']]],
+ ['coffee',1,'XVI Thao Dien','','Днём кофе, вечером бар','Девиз «NO RULES. JUST FLAVOR.»: утром эспрессо, матча и смузи, на закате коктейли и DJ.',[['Адрес','204B/6 Nguyễn Văn Hưởng'],['Цена','200–500 тыс. ₫']]],
+ ['coffee',0,'BeanHop Coffee Roastery - Xưởng rang cà phê đặc sản','','','Обжарочная спешелти-кофе.',[]],
+ ['coffee',1,'YEPO - PET & ICE CREAM','','Мороженое и 15 собак','Необычное мороженое (с рыбным соусом, клубникой с чили, солёным яйцом), а за стеклом зона с ухоженными собаками: 40 минут с ними стоят 200 тыс. ₫.',[['Адрес','237 Bến Vân Đồn, Q4'],['Часы','10:00–19:00']]],
+ // Десерты и шоколад
+ ['sweet',1,'Maison Marou Flagship Saigon','','Самый известный вьетнамский шоколад','Марку основали в 2011 году двое французов. Какао берут напрямую у фермеров из шести провинций, а через стеклянную стену видно весь процесс bean-to-bar.',[['Формат','Шоколадное кафе']]],
+ ['sweet',1,'Ban Cacao - Vietnamese chocolate maker & workshop','','Мастер-класс по шоколаду','Маленькая авторская мастерская tree-to-bar. Инструктор Bee сама ведёт каждое занятие и готовит шоколадные напитки.',[['Формат','Мастер-класс']]],
+ ['sweet',1,'hemma dessert bar','','Десерты к вину','Маленький нордический десертный бар: арт-десерты из вьетнамских продуктов по скандинавским техникам плюс винные пары.',[['Район','Тхаодьен'],['Цена','200–300 тыс. ₫']]],
+ ['sweet',0,'The Reverie Boutique Union Square','no','','Кондитерская отеля The Reverie на 3-м этаже Union Square, рядом с Rue Miche.',[]],
+ ['sweet',0,'Alluvia Chocolate Chợ Bến Thành','','','Шоколад из вьетнамского какао у рынка Бен Тхань: можно выпить кофе, попробовать и купить с собой. Скорее туристический магазин.',[]],
+ ['sweet',1,'PIER DESSERT','no','Пирожные с необычной подачей','Десертный бар с интересной концепцией. Мы не доехали. Он в Бинь Тхане, далеко от центра — ехать специально.',[['Цена','100–200 тыс. ₫']]],
+ // Рестораны
+ ['food',1,'Anan Saigon','star','«Ăn ăn» — «есть-есть»','Шеф Peter Cuong Franklin поднимает уличную еду до уровня fine dining. Звезда Michelin с 2023 года.',[['Кухня','Новая вьетнамская'],['Цена','от 1 млн ₫']]],
+ ['food',1,'AKUNA Restaurant','star','Звезда и вид на реку','9-й этаж Le Méridien Saigon. Шеф Sam Aisbett, дегустационные сеты из 5 и 7 курсов, световой поток над открытой кухней. Звезда Michelin.',[['Цена','сет от 5 млн ₫'],['Когда','Вечер']]],
+ ['food',1,'Upstairs Tasting Room','star','Четыре стола над винным баром','Прячется на втором этаже над баром Little Bear. В 2026 году получил звезду Michelin.',[['Адрес','36 Nguyễn Bá Huân, Тхаодьен'],['Цена','сет от 3 млн ₫']]],
+ ['food',1,'Pizza 4P\'s','','Самая вкусная пицца, которую я ела во Вьетнаме','Сеть пиццерий с собственным сыром. Точек в городе несколько — выбирайте ближайшую в Google Картах.',[['Формат','Сеть ресторанов']]],
+ ['food',1,'Truffle & Co. Saigon Centre','','Всё меню с трюфелем','Мы постоянно ходим сюда поесть: пицца, мясо, паста — всё с трюфелем. Очень вкусно. Вторая точка — на Mạc Thị Bưởi.',[['Где','ТЦ Saigon Centre, 65 Lê Lợi']]],
+ ['food',1,'THE ALBION BY KIRK WESTAWAY','','Очень хороший ресторан прямо на вечер','Казуальный проект шефа Kirk Westaway (JAAN в Сингапуре, две звезды Michelin): современная британская кухня на вьетнамских продуктах. В подборке Michelin, Tatler назвал его рестораном года во Вьетнаме в 2025-м. Вкусно готовят, классное вино.',[['Где','23-й этаж Hôtel des Arts'],['Цена','от 1 млн ₫']]],
+ ['food',1,'Aiii House Saigon','','Обязательно сходить','Ужины-истории шефа Alain Pham: французская техника, вьетнамская память. Например, вагю с соусом бун бо Хюэ. Зал как галерея с работами вьетнамских художников.',[['Адрес','27/6 Nguyễn Bỉnh Khiêm, Q1'],['Часы','17:00–23:30, вт выходной']]],
+ ['food',1,'Esta Saigon','','Огонь и ферментация','Азиатский контемпорари шефа Long Cuong, несколько лет в гиде Michelin. Фирменное блюдо — утка 7-дневной сушки на углях.',[['Адрес','27 Trần Quý Khoách, Tân Định'],['Часы','пн–сб 18:00–23:00']]],
+ ['food',1,'Quince Saigon','','Дорого, но очень сильно','Кухня на дровах в колониальном доме: средиземноморская основа, азиатские вкусы, места у барной стойки перед кухней.',[['Адрес','37bis Ký Con, Q1'],['Часы','с 17:30']]],
+ ['food',1,'DẠ 夜 Dining','','Театральный ужин с видом','Китайский фьюжн на 26-м этаже Centec Tower, панорама 360°, сет и вечерний театр с представлениями. Мы заходили, но не ели. После ужина — подняться этажом выше в HỢP Skybar.',[['Где','Centec Tower, Q3'],['Цена','от 1 млн ₫']]],
+ ['food',1,'Truffle & Co. Mac Thi Buoi, Italian Restaurant Pizza & Pasta','','Обязательно покушать','Итальянский ресторан в центре: пицца и паста.',[['Кухня','Итальянская']]],
+ ['food',1,'Hoa Túc Saigon','','Спрятаться от жары','Милый дворик с несколькими заведениями: выпить вина, перекусить, вьетнамская кухня.',[['Цена','300–900 тыс. ₫']]],
+ ['food',1,'La Maison Wine Dining','','Адекватно по цене','Франко-вьетнамский фьюжн в старой индокитайской вилле, больше 100 вин в карте, подбирают вино к каждому блюду.',[['Район','Q3']]],
+ ['food',1,'Noir. Dining in the Dark','','Ужин в полной темноте','Еда в абсолютной темноте, обслуживают незрячие официанты. Сет из 11 или 14 блюд, что подадут, заранее не говорят.',[['Цена','~700–800 тыс. ₫']]],
+ ['food',1,'Å by TUNG','','«Северное сияние» на потолке','Шеф Hoàng Tùng, дегустационное меню на 15–20 курсов: скандинавская техника и вьетнамские продукты. В подборке Michelin.',[['Цена','от 1 млн ₫']]],
+ ['food',1,'BOCĀO Basque Izakaya','','Ужин на закате у реки','Баскская кухня в духе изакаи: огонь, паэлья от шефа из Аликанте, иберико, натуральные вина. Вид на реку и Landmark 81.',[['Адрес','12 Nguyễn Văn Hưởng']]],
+ ['food',1,'Stoker Woodfired Grill & Bar','','Стейки на дровах','Сухая выдержка, гриль на углях, коктейльный бар. В подборке Michelin 2023–2025.',[['Адрес','44 Mạc Thị Bưởi, Q1']]],
+ ['food',1,'VIE INFINITY','','Французское омакасе в вилле','Дегустационный сет из 8 блюд: французская техника с японским влиянием, ужин около 2,5 часа.',[['Цена','2,5 млн ₫++'],['Дни','вт–вс']]],
+ ['food',1,'SABI Sky Omakase','','18 мест на 25-м этаже','Омакасе в стиле ваби-саби за изогнутой стойкой с видом на город.',[['Цена','3,9–9,9 млн ₫++']]],
+ ['food',1,'Nephele Restaurant','','Дорого: сет от 3 млн','Одно дегустационное меню, дровяная печь, три уровня. В гиде Michelin, отмечен за винную карту.',[['Цена','от 3 млн ₫ + вино']]],
+ ['food',1,'Tables 157 - Dine.Wine.Share (Ho Chi Minh City)','','Напротив Оперного театра','Современная европейская кухня с азиатскими нотами и серьёзные винные пары.',[['Адрес','157 Đồng Khởi'],['Часы','16:00–23:30, пн выходной']]],
+ ['food',1,'YUNKA - Nikkei Cuisine & Cocktails','','Ресторан, а вечером клуб','Перуанско-японская кухня на Đồng Khởi, поздно вечером DJ.',[]],
+ ['food',0,'FUME | Japanese Modern Cuisine','','','Камерное японское омакасе, сезонные сеты ~2,7–3 млн ₫++.',[]],
+ ['food',0,'Yuzu Omakase ゆずお任せ Ho Chi Minh','','','Омакасе у рынка Бенть Хань, около 20 подач, 2,2–10 млн ₫.',[]],
+ ['food',0,'Amane Sushiya','','','Классическое эдомаэ-омакасе у стойки. Дорого.',[]],
+ ['food',0,'Sushi kappo Kiyota omakase 寿司 割烹きよ田','','','Суши и каппо курсами, Бинь Тхань, от ~1 млн ₫.',[]],
+ ['food',1,'Shri Lifestyle Dining','','Ужин на крыше с очень красивым видом','Ужинали здесь — очень понравилось. Рестобар на 23-м этаже Centec Tower: терраса-сад, закаты, DJ по выходным. Если не в Albion, то сюда.',[['Где','Centec Tower, Q3']]],
+ ['food',0,'MUOI BISTRO','','','Морепродукты. В списке «поизучать».',[]],
+ ['food',0,'NÔM Dining','no','','Дегустационное меню по трём регионам Вьетнама в трёхэтажном доме. Ещё не проверяли.',[]],
+ // Бары
+ ['bar',1,'Social Club Rooftop Bar','','Закат у инфинити-бассейна','24-й этаж Hôtel des Arts: панорама центра, коктейли, спокойно на закате и живее вечером.',[['Часы','с 15:00 до полуночи']]],
+ ['bar',1,'HALO Saigon Skybar','','Ночной вид — огонь','Руфтоп в вьетнамском стиле. По соседству HỢP Skybar на 27-м этаже Centec Tower: классическая вьетнамская дэнс-музыка, очень крутое место по виду — посмотреть на ночной Сайгон.',[['Цена','100–600 тыс. ₫']]],
+ ['bar',1,'Banana Mama Rooftop Bar & Kitchen Saigon','','Руфтоп попроще и подемократичнее','Тропический бич-клуб на 10-м этаже у Bùi Viện: бургеры, яркие коктейли, хэппи-ауэр 16:00–18:00.',[['Часы','вт–вс с 16:00']]],
+ ['bar',1,'Papaya Papa – Rooftop Restaurant, Bar & Club Ho Chi Minh City','','Модно и красивый вид','Красивое, модное, стильное молодёжное место: ресторан, бар и клуб на 13-м этаже, можно поужинать, бывают ивенты. Хаус, smart casual.',[['Адрес','147 Hai Bà Trưng, Q3']]],
+ ['bar',1,'Lulu - Bar & Eatery','','Модное местечко для своих','Скрытый бар с кубинским вайбом, хэппи-ауэр 17:00–19:30, по выходным живая музыка.',[['Адрес','1A Phan Tôn, Q1']]],
+ ['bar',1,'MAD Wine Bar & Eatery','','Маст','Винный бар-бистро: 450+ бутылок, 30+ вин по бокалам, дворик.',[['Район','Тхаодьен']]],
+ ['bar',1,'CLAY - Cocktails & Cuisine','','Надо сходить на диджеев','Ресторан-бар у реки с открытым огнём и садом, приличная тусовка.',[['Район','Тхаодьен']]],
+ ['bar',1,'THE BRIX - Eatery & Bar Lounge','','Мини-курорт в городе','Днём бассейн и коктейли, вечером ресторан с музыкой. Анонсы диджеев смотрите в их Instagram.',[['Район','Тхаодьен']]],
+ ['bar',1,'Belgo Belgian Craft Beer Brewery','','Бельгийская пивоварня, которую привезли во Вьетнам целиком','Belgo придумали два бельгийца, Франсуа Швенникке и Готье Лагасс. Они купили в Бельгии пивоварню, разобрали, перевезли в Сайгон и варят здесь пиво по бельгийским рецептам и из бельгийского сырья, иногда с местным акцентом. Это первая бельгийская пивоварня во Вьетнаме. Сейчас у Belgo несколько ресторанов в Хошимине, а в декабре 2025 года открылся первый за границей, в Бангкоке. Внутри стена из бутылок и кирпич, в одном из залов старый колониальный фасад с арками. Берите сет-дегустацию: Cherry, Amber, Blonde и сезонные сорта. Для компании есть «метр пива»: восемь бокалов на деревянной линейке. На кухне бельгийская классика: мидии, картошка фри, мясная тарелка.',[['Что брать','Дегустационный сет или «метр пива»'],['Адреса','Несколько баров в городе: ищите ближайший в Google Картах']],['img/belgo1.jpg','img/belgo2.jpg','img/belgo3.jpg','img/belgo4.jpg']],
+ ['bar',1,'Le Café des Stagiaires | Rooftop & Bistro','','Европейский руфтоп на реке','Вид на реку и Landmark 81, бельгийское пиво, вечером DJ и танцы.',[['Цена','100–500 тыс. ₫']]],
+ ['bar',0,'KUMO ROOFTOP BAR','','','Руфтоп с бассейном и видом на Landmark 81, стендап-вечера.',[]],
+ ['bar',0,'Zion Rooftop Club','no','','Известный ночной клуб на крыше.',[]],
+ ['bar',0,'Room Mate','','','Коктейли, игры и DJ, вайб домашней тусовки.',[]],
+ ['bar',0,'Boosh 2 - Rooftop Bar','','','Недорогой шумный руфтоп, вход бесплатный, латино-вечеринки.',[]],
+ // Одежда
+ ['shop',1,'Rue Miche L\'édition','','Маст визит','Флагман Rue Miche в Union Square, около 4700 м²: десятки вьетнамских брендов, мода, искусство и велнес. Больше похоже на галерею, чем на магазин. Очень крутое концептуальное место, рекомендую всячески: внутри классная парфюмерия и много дизайнерских корнеров с интересными позициями.',[['Где','Union Square, Đồng Khởi']]],
+ ['shop',1,'Rue Miche Boutique','','Вилла 1952 года','Концепт-стор в отреставрированной французской вилле: 25+ местных брендов и арт-вайб.',[]],
+ ['shop',1,'11 Garmentory','','Мини-ТЦ вьетнамской моды','Почти 50 местных брендов одежды и аксессуаров в светлом пространстве.',[]],
+ ['shop',1,'808COUTURE','','Маст визит','Мультибренд в центре: десятки молодых вьетнамских марок, стрит и тренды.',[]],
+ ['shop',1,'The New Playground','','Стритвир для Gen Z','Обязательно сходить: крафтовое интересное местечко, много корнеров местных дизайнеров — HADES, Degrey, Dirty Coins и другие.',[['Где','26 Lý Tự Trọng и B1 Vincom Đồng Khởi'],['Часы','10:00–21:30']]],
+ ['shop',1,'objoff','','Концепт-стор у реки','Маленький атмосферный магазин в Тхаодьене: одежда, аксессуары, уголок-кафе.',[]],
+ ['shop',0,'COMPOUND GARMENT','','','Маст. Стритвир с чистыми силуэтами, «квартира с одеждой» в Q1.',[]],
+ ['shop',0,'FRAGILE CLUB','','','Маст. Премиальный минималистичный стритвир.',[]],
+ ['shop',0,'Mozaic Space','','','Маст. Маленький молл местных брендов в Q3.',[]],
+ ['shop',0,'LIDER','','','Маст. Минималистичная унисекс-одежда на каждый день.',[]],
+ ['shop',0,'67 PERCENT FLAGSHIP STORE','','','Азиатские мотивы и европейский крой, бренд с 2018 года.',[]],
+ ['shop',0,'DATT','','','Женский дизайнерский бренд: платья, корсеты, романтика.',[]],
+ ['shop',0,'The Idiot Official','','','Арт-аксессуары, жемчужные заколки, необычные силуэты.',[]],
+ ['shop',0,'Aesir Studios','','','Вьетнамско-немецкий стритвир с 2020 года.',[]],
+ ['shop',0,'DVRK CLOTHING','','','Стритвир и трикотаж DVRK PRIVE, главный магазин на 214B Nguyễn Trãi.',[]],
+ ['shop',0,'LÀMIN APPAREL','','','Минимализм на каждый день по доступным ценам.',[]],
+ ['shop',0,'La Sol Daily','','','Мягкая базовая одежда, шоурум на 117 Trần Đình Xu.',[]],
+ ['shop',0,'DAPPERANDMORE','','','Унисекс-стритвир: оверсайз, худи, принты.',[]],
+ ['shop',0,'Ruych Studio SaiGon','','','Мужской минималистичный casual, 421B Võ Văn Tần.',[]],
+ ['shop',0,'waa. studios','','','Маст. Тихий дизайн: сумки, мюли, ремни.',[]],
+ ['shop',0,'Bliss Vintage','','','Винтаж в центре.',[]],
+ ['shop',0,'Đậu đỏ Vintage','','','Винтаж с 2010 года, 4-й этаж дома 26 Lý Tự Trọng.',[]],
+ ['shop',0,'Nguyen Compound 187 Điện Biên Phủ','','','Новый магазин Nguyen Compound.',[]],
+ // Обувь
+ ['shoe',1,'12.leaker','','Обязательно съездить','Маленький, но очень плотный сникер-шоп: New Balance, Asics, Salomon, Mizuno.',[['Район','Бинь Тхань']]],
+ ['shoe',0,'ROOST','','','Кожаные шлёпки со сменными «скинами», сайгонский бренд. 230/8 Pasteur.',[]],
+ ['shoe',0,'Ananas Lê Văn Sỹ - Standard Store','','','Вьетнамские кеды Ananas. Есть ещё магазин на Sư Vạn Hạnh.',[]],
+ ['shoe',0,'TIỆM GIÀY DANHAN / DANHAN.SAIGON / DANHAN FOOTWEAR','','','Converse и Vans с ручной вышивкой.',[]],
+ ['shoe',0,'Sneakeration Vietnam','','','Хайп-сникеры с гарантией подлинности.',[]],
+ ['shoe',0,'Drake Vietnam','','','Converse, Vans, Palladium.',[]],
+ ['shoe',0,'Onitsuka Tiger Saigon Centre','','','Onitsuka Tiger.',[]],
+ ['shoe',0,'Vincom Plaza Quang Trung','','','Здесь есть аутлет Puma.',[]],
+ ['shoe',0,'lumlaglasses','','','Интересный магазин солнцезащитных очков, Q3.',[]],
+ // Парфюм
+ ['scent',1,'Morra Perfume Experience Center','','Советую посетить','Парфюмерный центр с высоким рейтингом. По парфюмеркам Сайгона стоит пройтись обязательно: делают классные вещи, есть лаборатории, где можно собрать свой аромат, а стоит парфюм нормальных денег.',[]],
+ ['scent',1,'Alenez','','Вьетнамский парфюм — у меня есть их аромат','Ароматы от чайных до табачных, флаконы как предмет декора. Есть свой магазин и корнеры в мультибрендах.',[['Адрес','25 Đồng Khởi, Q1'],['Часы','до 20:30']]],
+ ['scent',0,'Saigon Scent Lab','no','','Парфюмерная лаборатория: соберите свой аромат. 26 Lý Tự Trọng, 10:00–21:30.',[]],
+ ['scent',1,'Beauty Lab Perfume | Customized Perfume','','Соберите свой аромат','Парфюмерная лаборатория: делаете аромат с нуля и уносите флакон как сувенир. Лучше записаться заранее.',[['Адрес','5F, 26 Lý Tự Trọng'],['Часы','13:00–20:00']]],
+ ['scent',1,'XXIV Perfume Bar','','Ароматы как коктейли','Первый во Вьетнаме парфюм-бар: «меню ароматов» и барная стойка.',[]],
+ ['scent',1,'NOTE - The Scent Lab','','«Аромат как музыка»','Сайгонский бренд с 2019 года: свечи в бетоне, духи в деревянных коробках, воркшопы. Ещё точка в The Cafe Apartment.',[]],
+ ['scent',1,'Ka Koncept Store - HCMC Flagship Store','','Нишевые дома','Эксклюзивный представитель нишевых марок, которых нет в обычных сетях, со спокойной консультацией.',[]],
+ ['scent',0,'Gia Perfumerie Saigon','','','Нишевая и артизанская парфюмерия.',[]],
+ ['scent',0,'Floraison Perfumery','','','Здесь продают Maison de Nguyễn, аромат Nhật Bình по мотивам придворного платья.',[]],
+ ['scent',0,'TOOUCH PERFUME & CANDLE/DIFFUSER','','','Вьетнамский авторский бренд, полный цикл в стране.',[]],
+ ['scent',0,'Mây Concept','','','Натуральная косметика и ароматы, discovery-наборы.',[]],
+ ['scent',0,'Nïmaï','','','Нишевый бренд: «родился во Франции, вырос во Вьетнаме».',[]],
+ ['scent',0,'EAP SaiGon','','','Парфюм.',[]],
+ ['scent',0,'Diptyque Saigon Centre','','','Модный парфюм.',[]],
+ // Смотреть и отдыхать
+ ['sight',1,'Vinhomes Central Park','','Парк — сходить вечером','Набережная и парк у подножия Landmark 81, вечером особенно красиво.',[]],
+ ['sight',1,'Vesta Lifestyle & Gifts - Flagship store','','Лучшее место за сувенирами','300+ вьетнамских брендов: подарки, дизайн, сладости, настольные игры.',[['Адрес','34 Ngô Quang Huy, Тхаодьен'],['Часы','9:30–21:30']]],
+ ['sight',1,'Qspa Sư Vạn Hạnh','','Тихий спа-оазис','Массаж, травяное мытьё головы и уход за лицом.',[['Часы','9:00–22:00']]],
+ ['shop',1,'Saigon Centre','','Мой любимый торговый центр','Прикольный ТЦ с интересными магазинами: Takashimaya, 400+ брендов, рестораны и супермаркет.',[['Адрес','65 Lê Lợi, Q1'],['Часы','9:30–21:30']]],
+ ['shop',1,'Vincom Center Dong Khoi','','Базовый ТЦ','Стандартный торговый центр: Uniqlo, H&M, Zara, Nike, Puma, Vans, парфюм, очки, кроссовки. На B1 — The New Playground.',[]],
+ ['shop',1,'Улица бутиков Đồng Khởi','','Люкс у Оперного театра','Если интересно: Union Square (Hermès, Dior, Fendi, Louis Vuitton, Tiffany, Bulgari), Opera View (Louis Vuitton), здание Sheraton (Gucci, Rolex, Boss).',[]],
+ // Где жить
+ ['stay',1,'Hôtel des Arts Saigon - MGallery Collection','','Бутик-отель в 10 минутах от собора','Офигенный отель, мы останавливаемся здесь уже несколько лет. Дорогой, номера не очень большие, но сервис очень крутой и очень вкусные завтраки. Лайфхак: берите высокий этаж и Lounge Access — после 17:00 в лаунже закуски от шефа, вино, игристое, пиво, как аперитив до ужина. Внутри Social Club Rooftop и The Albion.',[['Адрес','76–78 Nguyễn Thị Minh Khai, Q3']]],
+ ['stay',0,'Park Hyatt Saigon','no','','Люкс у Оперного театра, колониальный стиль, ключ Michelin.',[]],
+ ['stay',0,'The Reverie Saigon','no','','Роскошный отель с кантонским рестораном со звездой Michelin.',[]],
+ ['stay',0,'Sheraton Saigon Grand Opera Hotel','no','','Большие люксы, удобно с семьёй, на улице бутиков.',[]],
+ ['stay',0,'Vinpearl Landmark 81, Autograph Collection','no','','Отель в самом высоком здании города.',[]],
+ ['stay',0,'La Siesta Premium Saigon','no','','Бутик-отель у Оперного театра.',[]],
+ ['stay',0,'Mia Saigon','no','','Бутик-отель у реки с большим бассейном, 15 минут от центра.',[]],
+ ['stay',0,'My Hotel','no','','Недорого: ≈$25 за ночь, Booking 8,2. Trần Hưng Đạo, Q1.',[]],
+ ['stay',0,'Loftic Pink Church - Urban Stay','no','','Апарт-отель у розовой церкви, ≈$23 за ночь, Booking 8,4.',[]],
+ ['stay',0,'Na Homestay','no','','Гестхаус в Q1, ≈$22 за ночь, Booking 9,0.',[]],
+ ['stay',0,'Crowne Boutique Hotel Bui Vien','no','','≈$19 за ночь, но на Bùi Viện шумно до ночи.',[]],
+ ['stay',0,'Diny Aparthotel The Manor 2','no','','Апартаменты у Landmark 81 с бассейном на крыше, ≈$60, Booking 9,6.',[]],
+ ['stay',0,'Jazz Living Tropical Apartment','no','','Апартаменты в 5 минутах от Landmark 81, ≈$42, Booking 9,5.',[]],
+ ['stay',1,'Mai House Saigon Hotel','no','Ключ Michelin','Отель с одним ключом Michelin. Сама ещё не жила.',[]]
+];
+const PH={"Ben Thanh Market": ["img/s_benthanhmarket.jpg", "Фото: Bahnfrend, CC BY-SA 4.0, Wikimedia Commons"], "Bui Vien Walking Street": ["img/s_buivienwalkingstreet.jpg", "Фото: Christophe95, CC BY-SA 4.0, Wikimedia Commons"], "Independence Palace": ["img/s_independencepalace.jpg", "Фото: Matti Blume, CC BY-SA 4.0, Wikimedia Commons"], "Jade Emperor Pagoda": ["img/s_jadeemperorpagoda.jpg", "Фото: Ymblanter, CC BY-SA 4.0, Wikimedia Commons"], "Nguyen Hue Walking Street": ["img/s_nguyenhuewalkingstreet.jpg", "Фото: shankar s. from Dubai, united arab emirates, CC BY 2.0, Wikimedia Commons"], "Notre-Dame Cathedral Basilica of Saigon": ["img/s_notredamecathedralbasili.jpg", "Фото: P. Hughes, CC BY 4.0, Wikimedia Commons"], "Park Hyatt Saigon": ["img/s_parkhyattsaigon.jpg", "Фото: trungydang, CC BY 3.0, Wikimedia Commons"], "Saigon Central Post Office": ["img/s_saigoncentralpostoffice.jpg", "Фото: Steffen Schmitz, CC BY-SA 4.0, Wikimedia Commons"], "Saigon Opera House": ["img/s_saigonoperahouse.jpg", "Фото: Yun Huang Yong from Harbord, Australia, CC BY 2.0, Wikimedia Commons"], "Tan Dinh Church": ["img/s_tandinhchurch.jpg", "Фото: Suicasmo, CC BY-SA 4.0, Wikimedia Commons"], "Vinhomes Central Park": ["img/s_vinhomescentralpark.jpg", "Фото: Xuanphuocle, CC BY-SA 4.0, Wikimedia Commons"], "Saigon Skydeck Bitexco": ["img/s_saigonskydeckbitexco.jpg", "Фото: Werner Bayer, CC0, Wikimedia Commons"], "War Remnants Museum": ["img/s_warremnantsmuseum.jpg", "Фото: Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons"], "Thien Hau Temple Ho Chi Minh City": ["img/s_thienhautemplehochiminhc.jpg", "Фото: Alexander Synaptic from Taipei, Taiwan, CC BY-SA 2.0, Wikimedia Commons"], "Landmark 81 SkyView": ["img/s_landmark81skyview.jpg", "Фото: Joefrance1995, CC BY-SA 4.0, Wikimedia Commons"], "Ho Chi Minh City Museum": ["img/s_hochiminhcitymuseum.jpg", "Фото: Gary Todd, CC0, Wikimedia Commons"], "Can Gio Mangrove Forest": ["img/s_cangiomangroveforest.jpg", "Фото: Tho nau, CC BY-SA 3.0, Wikimedia Commons"], "Sheraton Saigon Grand Opera Hotel": ["img/s_sheratonsaigongrandopera.jpg", "Фото: RG72, CC BY-SA 4.0, Wikimedia Commons"], "Vinpearl Landmark 81, Autograph Collection": ["img/s_vinpearllandmark81autogr.jpg", "Фото: Joefrance1995, CC BY-SA 4.0, Wikimedia Commons"]};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gm=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+' Ho Chi Minh City');
+const TAG={star:'<span class="tag star">★ Michelin</span>',no:'<span class="tag no">Не были</span>'};
+let html='';
+for(const [k,[label,col]] of Object.entries(CATS)){
+ const items=P.filter(p=>p[0]===k); if(!items.length) continue;
+ const big=items.filter(p=>p[1]), small=items.filter(p=>!p[1]);
+ html+=`<div class="grp" data-c="${k}"><h2 class="gh" id="g-${k}">${label}<small>${items.length}</small></h2>`;
+ for(let [c,f,n,t,h,d,m,im] of big){ const ph=PH[n]; if(!im&&ph) im=[ph[0]];
+  html+=`<article class="card"><div class="tags"><span class="tag cat" style="--tc:${col}">${label}</span>${TAG[t]||''}</div>
+${im?`<div class="gal">${im.map(u=>`<img src="${u}" alt="${esc(n)}" loading="lazy">`).join('')}</div>${ph?`<p class="cr">${esc(ph[1])}</p>`:''}`:''}<h3 class="nm">${esc(n)}</h3><a class="map" href="${gm(n)}" target="_blank" rel="noopener">Открыть в Google Картах →</a>
+${h?`<p class="hook">${esc(h)}</p>`:''}<p class="desc">${esc(d)}</p>
+${m.length?`<dl class="meta">${m.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}</article>`;
+ }
+ if(small.length){
+  html+=`<div class="mini">${small.map(([c,f,n,t,h,d])=>`<div class="r">${PH[n]?`<img class="th" src="${PH[n][0]}" alt="${esc(n)}" loading="lazy"><p class="cr">${esc(PH[n][1])}</p>`:''}<b>${esc(n)}${t==='no'?' <span class="tag no">Не были</span>':''}</b><a href="${gm(n)}" target="_blank" rel="noopener">Карта →</a><p>${esc(d)}</p></div>`).join('')}</div>`;
+ }
+ html+='</div>';
+}
+document.getElementById('places').innerHTML=html;
+document.getElementById('sN').textContent=P.length;
+const chips=document.getElementById('chips'), cnt=document.getElementById('cnt');
+const opts=[['all','Все']].concat(Object.entries(CATS).map(([k,[l]])=>[k,l]));
+chips.innerHTML=opts.map(([k,l],i)=>`<button class="chip${i?'':' on'}" data-k="${k}" aria-pressed="${i?'false':'true'}">${l}</button>`).join('');
+function apply(k){
+ document.querySelectorAll('.grp').forEach(g=>g.hidden=!(k==='all'||g.dataset.c===k));
+ const n=k==='all'?P.length:P.filter(p=>p[0]===k).length; cnt.textContent=n+' мест';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
+ chips.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b)});
+ apply(b.dataset.k); document.getElementById('places').scrollIntoView();});
+apply('all');
+// --- свёрнутые разделы и плитки «Что есть в гиде»
+function mkFold(sec,h){sec.classList.add('fold');h.classList.add('fh');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');}
+document.querySelectorAll('section.sec').forEach(sec=>{const h=sec.querySelector('h2');if(h) mkFold(sec,h);});
+document.querySelectorAll('.grp').forEach(g=>mkFold(g,g.querySelector('h2.gh')));
+function setOpen(f,on){f.classList.toggle('open',on);const h=f.querySelector(':scope>.fh');if(h)h.setAttribute('aria-expanded',on);}
+document.addEventListener('click',e=>{const h=e.target.closest('.fold>.fh');if(h){const f=h.parentElement;setOpen(f,!f.classList.contains('open'));}});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.fold>.fh');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click();}});
+function openGo(id){const el=document.getElementById(id);if(!el)return;const f=el.closest('.fold')||el;if(f.classList.contains('fold'))setOpen(f,true);
+ if(f.classList.contains('grp')){apply('all');chips.querySelectorAll('.chip').forEach((c,i)=>{c.classList.toggle('on',!i);c.setAttribute('aria-pressed',!i)});}
+ f.scrollIntoView({block:'start'});}
+const pl=n=>n+' '+(n%10===1&&n%100!==11?'место':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'места':'мест'));
+const T=[['about','О городе',document.querySelector('#about h2').textContent,'var(--c-sight)'],['route','Маршруты',document.querySelectorAll('#route .route').length+' маршрута','var(--acc)']]
+ .concat(Object.entries(CATS).filter(([k])=>P.some(p=>p[0]===k)).map(([k,[l,c]])=>['g-'+k,l,pl(P.filter(p=>p[0]===k).length),c]));
+document.getElementById('tiles').innerHTML=T.map(([id,l,n,c])=>`<button class="tile" type="button" data-go="${id}" style="--tc:${c}">${l}<small>${n}</small></button>`).join('');
+document.getElementById('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openGo(b.dataset.go);});
+document.querySelectorAll('.jump a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(id==='places'){document.querySelectorAll('.grp.fold').forEach(g=>setOpen(g,true));return;}e.preventDefault();openGo(id);}));
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b&&b.dataset.k!=='all'){const g=document.querySelector('.grp[data-c="'+b.dataset.k+'"]');if(g)setOpen(g,true);}});
+const tgl=document.getElementById('tglAll');tgl.addEventListener('click',()=>{const on=tgl.textContent==='Развернуть всё';document.querySelectorAll('.fold').forEach(f=>setOpen(f,on));tgl.textContent=on?'Свернуть всё':'Развернуть всё';});
+if(location.hash){const id=location.hash.slice(1);setTimeout(()=>openGo(id),0);}
+</script>
+<footer style="max-width:680px;margin:40px auto 30px;padding:22px;border-radius:18px;background:rgba(127,127,127,.1);text-align:center;font:15px/1.5 system-ui,sans-serif">Гид пишет Алёна, которая живёт во Вьетнаме. Нашли ошибку или новое классное место — пишите!<br/><a href="https://www.instagram.com/llllusya/" rel="noopener" style="display:inline-block;margin-top:8px;font-weight:600" target="_blank">Instagram @llllusya</a> · <a href="https://alenaviner86-bit.github.io/muine/" style="font-weight:600">Гид по Муйне</a></footer>
+<script data-goatcounter="https://lusya-guides.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
