@@ -470,4 +470,31 @@ function go(){window.scrollTo({top:toc.getBoundingClientRect().top+scrollY-12,be
 function on(){up.classList.toggle('on',toc.getBoundingClientRect().bottom<0);}
 addEventListener('scroll',on,{passive:true});on();
 })();</script>
+<style>
+.card .hlink{display:block;position:relative;color:inherit}
+.card .hlink .hmap{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#1d2b2a;border-radius:999px;padding:6px 11px;font:600 13px/1 'Onest',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#v2rm{position:fixed;inset:0;z-index:9999;background:rgba(10,14,16,.82);display:none;align-items:center;justify-content:center;padding:14px}
+#v2rm.on{display:flex}
+#v2rm .box{position:relative;width:min(420px,100%);height:min(86vh,760px);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+#v2rm iframe{flex:1;width:100%;border:0;background:#fff}
+#v2rm .bar2{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;font:600 14px/1.2 'Onest',sans-serif}
+#v2rm .bar2 a{color:#c13584;text-decoration:none}
+#v2rm .x{border:0;background:#1d2b2a;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px/1 'Onest',sans-serif;cursor:pointer}
+</style>
+<div id="v2rm" role="dialog" aria-modal="true"><div class="box"><div class="bar2"><button class="x" type="button">← Назад к гиду</button><a target="_blank" rel="noopener" href="#">Открыть в Instagram ↗</a></div><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+<script>(function(){
+/* фото карточки ведёт на Google Карты */
+function wrapHeroes(root){[].forEach.call((root||document).querySelectorAll('.card'),function(c){var im=c.querySelector('img.hero');var m=c.querySelector('a.map');if(!im||!m||im.parentNode.classList.contains('hlink'))return;var a=document.createElement('a');a.className='hlink';a.href=m.href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Открыть в Google Картах');im.parentNode.insertBefore(a,im);a.appendChild(im);var s=document.createElement('span');s.className='hmap';s.textContent='📍 Google Карты';a.appendChild(s);});}
+wrapHeroes();setTimeout(wrapHeroes,1500);
+/* рилсы открываются внутри гида, «Назад» возвращает в гид */
+var rm=document.getElementById('v2rm'),fr=rm.querySelector('iframe'),ext=rm.querySelector('.bar2 a');
+function code(u){var m=/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/.exec(u);return m?[m[1]==='tv'?'reel':m[1],m[2]]:null;}
+function open(u){var c=code(u);if(!c)return false;fr.src='https://www.instagram.com/'+c[0]+'/'+c[1]+'/embed/';ext.href='https://www.instagram.com/'+c[0]+'/'+c[1]+'/';rm.classList.add('on');document.body.style.overflow='hidden';try{history.pushState({v2rm:1},'',location.href);}catch(e){}return true;}
+function close(fromPop){if(!rm.classList.contains('on'))return;rm.classList.remove('on');fr.src='about:blank';document.body.style.overflow='';if(!fromPop){try{if(history.state&&history.state.v2rm)history.back();}catch(e){}}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="instagram.com/"]');if(!a||rm.contains(a))return;if(open(a.href)){e.preventDefault();}},true);
+rm.querySelector('.x').addEventListener('click',function(){close(false);});
+rm.addEventListener('click',function(e){if(e.target===rm)close(false);});
+addEventListener('popstate',function(){close(true);});
+addEventListener('keydown',function(e){if(e.key==='Escape')close(false);});
+})();</script>
 </body></html>
